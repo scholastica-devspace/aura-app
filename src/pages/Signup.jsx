@@ -19,9 +19,13 @@ import { getAuth, createUserWithEmailAndPassword, sendEmailVerification } from "
 import { ToastContainer, toast } from 'react-toastify';
 import { ThreeDots } from 'react-loader-spinner'
 
+import { getDatabase, ref, set, push } from "firebase/database";
+
+
 const Signup = () => {
   const auth = getAuth();
-  const navigate = useNavigate()
+  const db = getDatabase();
+  const navigate = useNavigate();
 
 
   const [email, setEmail] = useState('');
@@ -67,8 +71,16 @@ const Signup = () => {
         .then((userCredential) => {
 
           sendEmailVerification(auth.currentUser)
-
           toast.success("Welcome to Aura!")
+
+          // console.log(userCredential)
+
+          set(push(ref(db, 'users')), {
+            name: name,
+            email: userCredential.user.email,
+            userid: userCredential.user.uid,
+          });
+
           setTimeout(() => {
             navigate('/login')
 

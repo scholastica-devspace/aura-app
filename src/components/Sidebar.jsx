@@ -11,23 +11,49 @@ import { TbLogout } from "react-icons/tb";
 import { Link, useLocation } from 'react-router-dom';
 
 import { IoMdCloudUpload } from "react-icons/io";
-
+import { useSelector } from 'react-redux';
+import { getAuth, signOut } from "firebase/auth";
+import { ToastContainer, toast } from 'react-toastify';
+import { useNavigate } from 'react-router-dom';
 
 
 const Sidebar = () => {
 
+  const auth = getAuth();
+  let navigate = useNavigate()
+
   const location = useLocation()
   const active = location.pathname.split("/").pop()
-  console.log(active)
+  const data = useSelector((state => state.activeuser.value))
 
+  const handleLogout = () => {
+    signOut(auth).then(() => {
+      toast.success("Logging Out")
+      localStorage.removeItem("userinfo", "")
+
+      setTimeout(() => {
+        navigate("/login")
+
+      }, 1000)
+
+
+    }).catch((error) => {
+      console.log(error.name)
+
+    });
+
+  }
 
   return (
+
     <div className='w-full h-screen bg-heading rounded-r-3xl flex flex-col justify-around items-center'>
       <div className='relative w-30 h-30 bg-transparent group'>
         <Image className='rounded-full' src={Icon} />
         <div className='flex justify-center items-center absolute top-0 left-0 bg-transparent w-full h-full rounded-full group-hover:bg-white/30'><IoMdCloudUpload className='text-4xl text-transparent group-hover:text-heading' />
         </div>
+        <h2 className='font-poppins font-semibold text-sm text-white text-center mt-4'>Kanta Rozario</h2>
       </div>
+
       <div className='flex flex-col items-center gap-y-5'>
 
         {/* after:inset-0 is a cleaner alternative to writing after:w-full after:h-full after:top-1/2 after:-translate-y-1/2 after:left-0. */}
@@ -38,7 +64,21 @@ const Sidebar = () => {
         <SidebarLink active={active} name="settings" to="/dashboard/settings" icon={IoSettingsOutline} />
 
       </div>
-      <TbLogout className='text-6xl text-mute mt-40' />
+
+      <TbLogout onClick={handleLogout} className='text-6xl text-mute mt-30' />
+
+      <ToastContainer
+        position="top-center"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
     </div>
   )
 }

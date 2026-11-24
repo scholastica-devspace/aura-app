@@ -1,11 +1,32 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Icon from '../assets/icon-02.png'
 import GroupItem from '../components/GroupItem'
 import GroupTitle from '../components/GroupTitle'
 import SerachBar from '../components/SerachBar'
+import { getDatabase, ref, onValue } from "firebase/database";
+
 
 const Userlist = () => {
+
+    const db = getDatabase();
+    const [allusers, setAllUsers] = useState([])
+
+    useEffect(() => {
+        const starCountRef = ref(db, 'users');
+        onValue(starCountRef, (snapshot) => {
+
+            let arr = []
+            snapshot.forEach(item => {
+                arr.push(item.val())
+            })
+            setAllUsers(arr)
+
+        });
+        
+    },[])
+
     return (
+
         <div className='w-full h-100'>
 
             <SerachBar />
@@ -15,16 +36,13 @@ const Userlist = () => {
                 <GroupTitle title="User List" />
 
                 <div className='flex flex-col gap-y-5 h-65  overflow-y-scroll'>
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" />
-                    <GroupItem src={Icon} groupName="Swathi" groupText="Today, 2:31pm" />
-                    <GroupItem src={Icon} groupName="Kiran" groupText="Yesterday, 6:22pm" />
-                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="Today, 12:22pm" />
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" />
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" />
-                    <GroupItem src={Icon} groupName="Swathi" groupText="Today, 2:31pm" />
-                    <GroupItem src={Icon} groupName="Kiran" groupText="Yesterday, 6:22pm" />
-                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="Today, 12:22pm" />
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" />
+
+                    {
+                        allusers.map(item => (
+                            <GroupItem src={Icon} groupName={item.name} groupText={item.email} />
+                        ))
+                    }
+
                 </div>
 
             </div>

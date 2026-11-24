@@ -1,12 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit'
 
 //import manually
-import userSlice from '../features/counter/userSlice'
+import activeuserSlice from '../features/counter/activeuserSlice'
+
 
 
 export const store = configureStore({
   reducer: {
-    activeuser: userSlice
+    activeuser: activeuserSlice
   }
 })
 

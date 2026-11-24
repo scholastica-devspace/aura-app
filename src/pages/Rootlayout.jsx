@@ -4,6 +4,8 @@ import Sidebar from '../components/Sidebar'
 import { Outlet } from 'react-router-dom'
 
 const Rootlayout = () => {
+
+    
     return (
         <Grid container spacing={2}>
             <Grid size={2}>

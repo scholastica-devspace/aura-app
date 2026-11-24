@@ -19,10 +19,13 @@ import { FcGoogle } from "react-icons/fc";
 import { getAuth, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } from "firebase/auth";
 import { ToastContainer, toast } from 'react-toastify';
 import { ThreeDots } from 'react-loader-spinner'
+import { useDispatch } from 'react-redux';
+import { activeuserinfo } from '../features/counter/activeuserSlice';
 
 const Login = () => {
     const auth = getAuth();
     const navigate = useNavigate()
+    const dispatch = useDispatch()
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -63,7 +66,10 @@ const Login = () => {
             signInWithEmailAndPassword(auth, email, password)
                 .then((userCredential) => {
 
-                    console.log(userCredential.user)
+                    //firebase to redux
+                    dispatch(activeuserinfo(userCredential.user))
+                    //firebase to local storage
+                    localStorage.setItem("userinfo", JSON.stringify(userCredential.user))
 
                     if (userCredential.user.emailVerified) {
 
