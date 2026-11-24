@@ -15,14 +15,14 @@ const Friendrequest = () => {
                 <GroupTitle title="Friend Request List" />
 
                 <div className='flex flex-col gap-y-5 h-65 overflow-y-scroll'>
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Dinner?" />
-                    <GroupItem src={Icon} groupName="Swathi" groupText="Sure!" />
-                    <GroupItem src={Icon} groupName="Kiran" groupText="Hi....." />
-                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="I will call him today." />
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Dinner?" />
-                    <GroupItem src={Icon} groupName="Swathi" groupText="Sure!" />
-                    <GroupItem src={Icon} groupName="Kiran" groupText="Hi....." />
-                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="I will call him today." />
+                    <GroupItem src={Icon} groupName="Raghav" groupText="Dinner?" button="Accept" />
+                    <GroupItem src={Icon} groupName="Swathi" groupText="Sure!" button="Accept" />
+                    <GroupItem src={Icon} groupName="Kiran" groupText="Hi....." button="Accept" />
+                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="I will call him today." button="Accept" />
+                    <GroupItem src={Icon} groupName="Raghav" groupText="Dinner?" button="Accept" />
+                    <GroupItem src={Icon} groupName="Swathi" groupText="Sure!" button="Accept" />
+                    <GroupItem src={Icon} groupName="Kiran" groupText="Hi....." button="Accept" />
+                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="I will call him today." button="Accept" />
                 </div>
 
             </div>

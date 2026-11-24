@@ -15,14 +15,14 @@ const Friendlist = () => {
                 <GroupTitle title="Friends" />
 
                 <div className='flex flex-col gap-y-5 h-65  overflow-y-scroll'>
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Dinner?" />
-                    <GroupItem src={Icon} groupName="Swathi" groupText="Sure!" />
-                    <GroupItem src={Icon} groupName="Kiran" groupText="Hi....." />
-                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="I will call him today." />
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Dinner?" />
-                    <GroupItem src={Icon} groupName="Swathi" groupText="Sure!" />
-                    <GroupItem src={Icon} groupName="Kiran" groupText="Hi....." />
-                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="I will call him today." />
+                    <GroupItem src={Icon} groupName="Raghav" groupText="Dinner?" button="Poke" />
+                    <GroupItem src={Icon} groupName="Swathi" groupText="Sure!" button="Poke" />
+                    <GroupItem src={Icon} groupName="Kiran" groupText="Hi....." button="Poke" />
+                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="I will call him today." button="Poke" />
+                    <GroupItem src={Icon} groupName="Raghav" groupText="Dinner?" button="Poke" />
+                    <GroupItem src={Icon} groupName="Swathi" groupText="Sure!" button="Poke" />
+                    <GroupItem src={Icon} groupName="Kiran" groupText="Hi....." button="Poke" />
+                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="I will call him today." button="Poke" />
                 </div>
 
             </div>

@@ -15,16 +15,16 @@ const Blockedusers = () => {
                 <GroupTitle title="Blocked Users" />
 
                 <div className='flex flex-col gap-y-5 h-65 overflow-y-scroll'>
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" />
-                    <GroupItem src={Icon} groupName="Swathi" groupText="Today, 2:31pm" />
-                    <GroupItem src={Icon} groupName="Kiran" groupText="Yesterday, 6:22pm" />
-                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="Today, 12:22pm" />
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" />
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" />
-                    <GroupItem src={Icon} groupName="Swathi" groupText="Today, 2:31pm" />
-                    <GroupItem src={Icon} groupName="Kiran" groupText="Yesterday, 6:22pm" />
-                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="Today, 12:22pm" />
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" />
+                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" button="Unblock" />
+                    <GroupItem src={Icon} groupName="Swathi" groupText="Today, 2:31pm" button="Unblock" />
+                    <GroupItem src={Icon} groupName="Kiran" groupText="Yesterday, 6:22pm"  button="Unblock"/>
+                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="Today, 12:22pm" button="Unblock" />
+                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" button="Unblock" />
+                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" button="Unblock" />
+                    <GroupItem src={Icon} groupName="Swathi" groupText="Today, 2:31pm" button="Unblock" />
+                    <GroupItem src={Icon} groupName="Kiran" groupText="Yesterday, 6:22pm" button="Unblock" />
+                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="Today, 12:22pm" button="Unblock" />
+                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" button="Unblock" />
                 </div>
 
             </div>

@@ -4,12 +4,15 @@ import GroupItem from '../components/GroupItem'
 import GroupTitle from '../components/GroupTitle'
 import SerachBar from '../components/SerachBar'
 import { getDatabase, ref, onValue } from "firebase/database";
+import { useSelector } from 'react-redux'
 
 
 const Userlist = () => {
 
     const db = getDatabase();
     const [allusers, setAllUsers] = useState([])
+    const data = useSelector(state => state.activeuser.value)
+
 
     useEffect(() => {
         const starCountRef = ref(db, 'users');
@@ -17,13 +20,22 @@ const Userlist = () => {
 
             let arr = []
             snapshot.forEach(item => {
-                arr.push(item.val())
+
+                if (data.uid != item.val().userid) {
+
+                    arr.push(item.val())
+                }
+
             })
             setAllUsers(arr)
 
         });
-        
-    },[])
+
+    }, [])
+
+    const handleAdd = () =>{
+        console.log("added")
+    }
 
     return (
 
@@ -39,7 +51,7 @@ const Userlist = () => {
 
                     {
                         allusers.map(item => (
-                            <GroupItem src={Icon} groupName={item.name} groupText={item.email} />
+                            <GroupItem onClickAdd={handleAdd} src={Icon} groupName={item.name} groupText={item.email} button="Add" />
                         ))
                     }
 
