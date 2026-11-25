@@ -3,7 +3,7 @@ import Icon from '../assets/icon-02.png'
 import GroupItem from '../components/GroupItem'
 import GroupTitle from '../components/GroupTitle'
 import SerachBar from '../components/SerachBar'
-import { getDatabase, ref, onValue } from "firebase/database";
+import { getDatabase, ref, onValue, set, push } from "firebase/database";
 import { useSelector } from 'react-redux'
 
 
@@ -33,8 +33,14 @@ const Userlist = () => {
 
     }, [])
 
-    const handleAdd = () =>{
-        console.log("added")
+    const handleAdd = (item) => {
+
+        set(push(ref(db, 'friendrequests')), {
+            senderid: data.uid,
+            sendername: "Julius",
+            receiverid: item.userid,
+            receivername: item.name
+        });
     }
 
     return (
@@ -51,7 +57,7 @@ const Userlist = () => {
 
                     {
                         allusers.map(item => (
-                            <GroupItem onClickAdd={handleAdd} src={Icon} groupName={item.name} groupText={item.email} button="Add" />
+                            <GroupItem onClickAdd={() => handleAdd(item)} src={Icon} groupName={item.name} groupText={item.email} button="Add" />
                         ))
                     }
 
