@@ -1,7 +1,5 @@
 import React from 'react'
-import { Grid } from '@mui/material'
-import { TextField } from '@mui/material'
-import { Button } from '@mui/material'
+import { Grid, TextField, Button } from '@mui/material'
 import InputAdornment from '@mui/material/InputAdornment';
 import IconButton from '@mui/material/IconButton';
 
@@ -15,7 +13,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { BiError } from "react-icons/bi";
 import { LuEye, LuEyeClosed } from "react-icons/lu";
 
-import { getAuth, createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
+import { getAuth, createUserWithEmailAndPassword, sendEmailVerification, updateProfile } from "firebase/auth";
 import { ToastContainer, toast } from 'react-toastify';
 import { ThreeDots } from 'react-loader-spinner'
 
@@ -74,12 +72,20 @@ const Signup = () => {
           toast.success("Welcome to Aura!")
 
           // console.log(userCredential)
+          updateProfile(auth.currentUser, {
+            displayName: name,
+            photoURL: "https://i.ibb.co.com/C3tc8RHf/Asset-2.png"
 
-          set(push(ref(db, 'users')), {
-            name: name,
-            email: userCredential.user.email,
-            userid: userCredential.user.uid,
-          });
+          }).then(() => {
+            set(push(ref(db, 'users')), {
+              name: name,
+              email: userCredential.user.email,
+              userid: userCredential.user.uid,
+              profileimage: userCredential.user.photoURL
+            });
+          })
+
+
 
           setTimeout(() => {
             navigate('/login')

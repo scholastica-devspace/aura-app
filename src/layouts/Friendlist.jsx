@@ -1,10 +1,39 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Icon from '../assets/icon-02.png'
 import GroupItem from '../components/GroupItem'
 import GroupTitle from '../components/GroupTitle'
 import SerachBar from '../components/SerachBar'
+import { getDatabase, ref, onValue, remove, push, set } from "firebase/database";
+import { useSelector } from 'react-redux'
 
 const Friendlist = () => {
+
+    const db = getDatabase();
+    let [friend, setFriend] = useState([])
+    const data = useSelector(state => state.activeuser.value)
+
+
+
+    useEffect(() => {
+        const starCountRef = ref(db, 'friends');
+        onValue(starCountRef, (snapshot) => {
+
+            let arr = []
+            snapshot.forEach(item => {
+
+                if (item.val().receiverid == data.uid || item.val().senderid == data.uid) {
+
+                    arr.push({ ...item.val(), key: item.key })
+                }
+
+            })
+            setFriend(arr)
+
+        });
+
+    }, [])
+
+
     return (
         <div className='w-full h-100'>
 
@@ -15,14 +44,16 @@ const Friendlist = () => {
                 <GroupTitle title="Friends" />
 
                 <div className='flex flex-col gap-y-5 h-65  overflow-y-scroll'>
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Dinner?" button="Poke" />
-                    <GroupItem src={Icon} groupName="Swathi" groupText="Sure!" button="Poke" />
-                    <GroupItem src={Icon} groupName="Kiran" groupText="Hi....." button="Poke" />
-                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="I will call him today." button="Poke" />
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Dinner?" button="Poke" />
-                    <GroupItem src={Icon} groupName="Swathi" groupText="Sure!" button="Poke" />
-                    <GroupItem src={Icon} groupName="Kiran" groupText="Hi....." button="Poke" />
-                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="I will call him today." button="Poke" />
+
+                    {
+                        friend.map(item=>(
+
+                            <GroupItem src={data.uid == item.senderid ? item.receiverprofileimage : item.senderprofileimage} groupName={data.uid == item.senderid ? item.receivername : item.sendername} groupText="Dinner?" button="Poke" />
+
+                        ))
+
+                    }
+
                 </div>
 
             </div>

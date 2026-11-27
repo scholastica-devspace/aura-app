@@ -12,6 +12,9 @@ const Userlist = () => {
     const db = getDatabase();
     const [allusers, setAllUsers] = useState([])
     const data = useSelector(state => state.activeuser.value)
+    const [concateFriendRequest, setConcateFriendRequest] = useState([])
+    const [concateFriend, setConcateFriend] = useState([])
+
 
 
     useEffect(() => {
@@ -37,11 +40,45 @@ const Userlist = () => {
 
         set(push(ref(db, 'friendrequests')), {
             senderid: data.uid,
-            sendername: "Julius",
+            sendername: data.displayName,
+            senderprofileimage: data.photoURL,
             receiverid: item.userid,
-            receivername: item.name
+            receivername: item.name,
+            receiverprofileimage: item.profileimage
         });
     }
+
+    useEffect(() => {
+        const starCountRef = ref(db, 'friendrequests');
+        onValue(starCountRef, (snapshot) => {
+
+            let arr = []
+            snapshot.forEach(item => {
+
+                arr.push(item.val().senderid + item.val().receiverid)
+
+            })
+            setConcateFriendRequest(arr)
+
+        });
+
+    }, [])
+
+    useEffect(() => {
+        const starCountRef = ref(db, 'friends');
+        onValue(starCountRef, (snapshot) => {
+
+            let arr = []
+            snapshot.forEach(item => {
+
+                arr.push(item.val().senderid + item.val().receiverid)
+
+            })
+            setConcateFriend(arr)
+
+        });
+
+    }, [])
 
     return (
 
@@ -57,14 +94,29 @@ const Userlist = () => {
 
                     {
                         allusers.map(item => (
-                            <GroupItem onClickAdd={() => handleAdd(item)} src={Icon} groupName={item.name} groupText={item.email} button="Add" />
+
+                            concateFriend.includes(data.uid + item.userid) ||
+                                concateFriend.includes(item.userid + data.uid) ?
+
+                                <GroupItem src={item.profileimage} groupName={item.name} groupText={item.email} button="Friend" />
+
+                                :
+
+                                concateFriendRequest.includes(data.uid + item.userid) ||
+                                    concateFriendRequest.includes(item.userid + data.uid)
+                                    ?
+
+                                    <GroupItem src={item.profileimage} groupName={item.name} groupText={item.email} button="Pending" />
+                                    :
+                                    <GroupItem onClickAdd={() => handleAdd(item)} src={item.profileimage} groupName={item.name} groupText={item.email} button="Add" />
+
                         ))
                     }
 
                 </div>
 
             </div>
-
+            z
         </div>
     )
 }
