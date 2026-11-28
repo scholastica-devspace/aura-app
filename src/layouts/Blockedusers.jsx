@@ -1,10 +1,38 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Icon from '../assets/icon-02.png'
 import GroupItem from '../components/GroupItem'
 import GroupTitle from '../components/GroupTitle'
 import SerachBar from '../components/SerachBar'
+import { useSelector } from 'react-redux'
+import { getDatabase, onValue, ref } from 'firebase/database'
 
 const Blockedusers = () => {
+
+    const db = getDatabase();
+    let [blockuser, setBlockuser] = useState([])
+    const data = useSelector(state => state.activeuser.value)
+
+
+    useEffect(() => {
+        const starCountRef = ref(db, 'blocks');
+        onValue(starCountRef, (snapshot) => {
+
+            let arr = []
+            snapshot.forEach(item => {
+
+                if (item.val().blockerid == data.uid || item.val().blockedid == data.uid) {
+
+                    arr.push({ ...item.val(), key: item.key })
+                }
+
+            })
+            setBlockuser(arr)
+
+        });
+
+    }, [])
+
+
     return (
         <div className='w-full h-100 mt-13'>
 
@@ -15,16 +43,15 @@ const Blockedusers = () => {
                 <GroupTitle title="Blocked Users" />
 
                 <div className='flex flex-col gap-y-5 h-65 overflow-y-scroll'>
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" button="Unblock" />
-                    <GroupItem src={Icon} groupName="Swathi" groupText="Today, 2:31pm" button="Unblock" />
-                    <GroupItem src={Icon} groupName="Kiran" groupText="Yesterday, 6:22pm"  button="Unblock"/>
-                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="Today, 12:22pm" button="Unblock" />
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" button="Unblock" />
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" button="Unblock" />
-                    <GroupItem src={Icon} groupName="Swathi" groupText="Today, 2:31pm" button="Unblock" />
-                    <GroupItem src={Icon} groupName="Kiran" groupText="Yesterday, 6:22pm" button="Unblock" />
-                    <GroupItem src={Icon} groupName="Tejeshwini C" groupText="Today, 12:22pm" button="Unblock" />
-                    <GroupItem src={Icon} groupName="Raghav" groupText="Today, 8:56pm" button="Unblock" />
+                    {
+                        blockuser.map(item => (
+
+                            <GroupItem src={data.uid == item.blockerid ? item.blockedprofileimage : item.blockerprofilrimage} groupName={data.uid == item.blockerid ? item.blockedname : item.blockername} groupText="Today, 8:56pm" button="Unblock" />
+
+                        ))
+                    }
+
+
                 </div>
 
             </div>

@@ -33,6 +33,45 @@ const Friendlist = () => {
 
     }, [])
 
+    const handleBlock = (item) => {
+
+        if (data.uid == item.senderid) {
+
+            set(push(ref(db, 'blocks')), {
+                blockerid: item.senderid,
+                blockername: item.sendername,
+                blockerprofilrimage: item.senderprofileimage,
+                blockedid: item.receiverid,
+                blockedname: item.receivername,
+                blockedprofileimage: item.receiverprofileimage
+
+            }).then(
+                remove(ref(db, 'friends/' + item.key), {
+
+                })
+            )
+
+        } else if (data.uid == item.receiverid) {
+
+            set(push(ref(db, 'blocks')), {
+                blockedid: item.senderid,
+                blockedname: item.sendername,
+                blockedprofileimage: item.senderprofileimage,
+                blockerid: item.receiverid,
+                blockername: item.receivername,
+                blockerprofilrimage: item.receiverprofileimage
+
+            }).then(
+                remove(ref(db, 'friends/' + item.key), {
+
+                })
+            )
+
+        }
+
+
+    }
+
 
     return (
         <div className='w-full h-100'>
@@ -46,9 +85,9 @@ const Friendlist = () => {
                 <div className='flex flex-col gap-y-5 h-65  overflow-y-scroll'>
 
                     {
-                        friend.map(item=>(
+                        friend.map(item => (
 
-                            <GroupItem src={data.uid == item.senderid ? item.receiverprofileimage : item.senderprofileimage} groupName={data.uid == item.senderid ? item.receivername : item.sendername} groupText="Dinner?" button="Poke" />
+                            <GroupItem onClickAdd={() => handleBlock(item)} src={data.uid == item.senderid ? item.receiverprofileimage : item.senderprofileimage} groupName={data.uid == item.senderid ? item.receivername : item.sendername} groupText="Dinner?" button="Block" />
 
                         ))
 
