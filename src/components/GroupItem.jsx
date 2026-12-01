@@ -3,7 +3,7 @@ import { Button } from '@mui/material'
 import Image from '../components/Image'
 
 
-const GroupItem = ({ src, groupName, groupText, onClickAdd, button, cancelbutton, onClickCancel, cancelbuttontext }) => {
+const GroupItem = ({ src, groupName, groupText, onClickAdd, button, cancelbutton, onClickCancel, cancelbuttontext, className }) => {
     return (
         <div className='flex justify-between items-center'>
 
@@ -25,7 +25,7 @@ const GroupItem = ({ src, groupName, groupText, onClickAdd, button, cancelbutton
                     <Button onClick={onClickCancel} className='font-poppins! text-sm! bg-olive! py-2! mr-3! rounded-lg!' variant="contained">{cancelbuttontext}</Button>
                 }
 
-                <Button onClick={onClickAdd} className='font-poppins! text-sm! bg-heading! py-2! mr-3! rounded-lg!' variant="contained">{button}</Button>
+                <Button onClick={onClickAdd} className={`font-poppins! text-sm! py-2! mr-3! rounded-lg! ${className}`}variant="contained">{button}</Button>
             </div>
 
         </div>

@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from 'react'
-import Icon from '../assets/icon-02.png'
 import GroupItem from '../components/GroupItem'
 import GroupTitle from '../components/GroupTitle'
 import SerachBar from '../components/SerachBar'
+import { useEffect, useState } from 'react'
 import { getDatabase, ref, onValue, set, push } from "firebase/database";
 import { useSelector } from 'react-redux'
 
@@ -14,7 +13,7 @@ const Userlist = () => {
     const data = useSelector(state => state.activeuser.value)
     const [concateFriendRequest, setConcateFriendRequest] = useState([])
     const [concateFriend, setConcateFriend] = useState([])
-
+    const [concateBlock, setConcateBlock] = useState([])
 
 
     useEffect(() => {
@@ -80,6 +79,22 @@ const Userlist = () => {
 
     }, [])
 
+    useEffect(() => {
+        const starCountRef = ref(db, 'blocks');
+        onValue(starCountRef, (snapshot) => {
+
+            let arr = []
+            snapshot.forEach(item => {
+
+                arr.push(item.val().blockerid + item.val().blockedid)
+
+            })
+            setConcateBlock(arr)
+
+        });
+
+    }, [])
+
     return (
 
         <div className='w-full h-100'>
@@ -95,20 +110,36 @@ const Userlist = () => {
                     {
                         allusers.map(item => (
 
-                            concateFriend.includes(data.uid + item.userid) ||
-                                concateFriend.includes(item.userid + data.uid) ?
+                            // concateBlock.includes(data.uid + item.userid) || concateBlock.includes(item.userid + data.uid) ?
 
-                                <GroupItem src={item.profileimage} groupName={item.name} groupText={item.email} button="Friend" />
+                            // <GroupItem src={item.profileimage} groupName={item.name} groupText={item.email} button="Blocked" />
 
-                                :
+                            concateBlock.includes(data.uid + item.userid) ?
 
-                                concateFriendRequest.includes(data.uid + item.userid) ||
-                                    concateFriendRequest.includes(item.userid + data.uid)
-                                    ?
+                            <GroupItem src={item.profileimage} groupName={item.name} groupText={item.email} button="Blocked" className="bg-red-600!" />
 
-                                    <GroupItem src={item.profileimage} groupName={item.name} groupText={item.email} button="Pending" />
-                                    :
-                                    <GroupItem onClickAdd={() => handleAdd(item)} src={item.profileimage} groupName={item.name} groupText={item.email} button="Add" />
+                            :
+
+                            concateBlock.includes(item.userid + data.uid) ?
+
+                            <GroupItem src={item.profileimage} groupName={item.name} groupText={item.email} button="User Not Found" className="bg-gray-400!" />
+
+                            :
+
+                                    concateFriend.includes(data.uid + item.userid) ||
+                                        concateFriend.includes(item.userid + data.uid) ?
+
+                                        <GroupItem src={item.profileimage} groupName={item.name} groupText={item.email} button="Friend" className="bg-heading!"/>
+
+                                        :
+
+                                        concateFriendRequest.includes(data.uid + item.userid) ||
+                                            concateFriendRequest.includes(item.userid + data.uid)
+                                            ?
+
+                                            <GroupItem src={item.profileimage} groupName={item.name} groupText={item.email} button="Pending" className="bg-heading!" />
+                                            :
+                                            <GroupItem onClickAdd={() => handleAdd(item)} src={item.profileimage} groupName={item.name} groupText={item.email} button="Add" className="bg-heading!" />
 
                         ))
                     }

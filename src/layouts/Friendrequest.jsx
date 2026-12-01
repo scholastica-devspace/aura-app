@@ -71,7 +71,7 @@ return (
                     friendRequest.map(item => (
                         item.receiverid == data.uid &&
 
-                        <GroupItem onClickCancel={() => handleCancel(item)} onClickAdd={() => handleAccept(item)} src={item.senderprofileimage} groupName={item.sendername} groupText=" " button="Accept" cancelbutton={true} cancelbuttontext="Cancel" />
+                        <GroupItem onClickCancel={() => handleCancel(item)} onClickAdd={() => handleAccept(item)} src={item.senderprofileimage} groupName={item.sendername} groupText=" " button="Accept" cancelbutton={true} cancelbuttontext="Cancel" className="bg-heading!" />
                     ))
                 }
 

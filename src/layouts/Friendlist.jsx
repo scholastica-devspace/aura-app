@@ -40,7 +40,7 @@ const Friendlist = () => {
             set(push(ref(db, 'blocks')), {
                 blockerid: item.senderid,
                 blockername: item.sendername,
-                blockerprofilrimage: item.senderprofileimage,
+                blockerprofileimage: item.senderprofileimage,
                 blockedid: item.receiverid,
                 blockedname: item.receivername,
                 blockedprofileimage: item.receiverprofileimage
@@ -87,7 +87,7 @@ const Friendlist = () => {
                     {
                         friend.map(item => (
 
-                            <GroupItem onClickAdd={() => handleBlock(item)} src={data.uid == item.senderid ? item.receiverprofileimage : item.senderprofileimage} groupName={data.uid == item.senderid ? item.receivername : item.sendername} groupText="Dinner?" button="Block" />
+                            <GroupItem onClickAdd={() => handleBlock(item)} src={data.uid == item.senderid ? item.receiverprofileimage : item.senderprofileimage} groupName={data.uid == item.senderid ? item.receivername : item.sendername} groupText="Dinner?" button="Block" className="bg-heading!" />
 
                         ))
 

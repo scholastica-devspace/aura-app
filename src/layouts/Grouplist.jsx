@@ -16,12 +16,7 @@ const Grouplist = () => {
                 <GroupTitle title="Group List" />
 
                 <div className='flex flex-col gap-y-5 h-65 overflow-y-scroll'>
-                    <GroupItem src={Icon} groupName="Friends Reunion" groupText="Hi Guys, Wassup!" button="Join" />
-                    <GroupItem src={Icon} groupName="Friends Forever" groupText="Good to see you." button="Join" />
-                    <GroupItem src={Icon} groupName="Crazy Cousins" groupText="What plans today?" button="Join" />
-                    <GroupItem src={Icon} groupName="Friends Reunion" groupText="Hi Guys, Wassup!" button="Join" />
-                    <GroupItem src={Icon} groupName="Friends Forever" groupText="Good to see you." button="Join" />
-                    <GroupItem src={Icon} groupName="Crazy Cousins" groupText="What plans today?" button="Join" />
+                    <GroupItem src={Icon} groupName="Friends Reunion" groupText="Hi Guys, Wassup!" button="Join" className="bg-heading!" />
                 </div>
 
             </div>

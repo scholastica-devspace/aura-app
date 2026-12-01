@@ -4,7 +4,7 @@ import GroupItem from '../components/GroupItem'
 import GroupTitle from '../components/GroupTitle'
 import SerachBar from '../components/SerachBar'
 import { useSelector } from 'react-redux'
-import { getDatabase, onValue, ref } from 'firebase/database'
+import { getDatabase, onValue, push, ref, remove } from 'firebase/database'
 
 const Blockedusers = () => {
 
@@ -19,8 +19,9 @@ const Blockedusers = () => {
 
             let arr = []
             snapshot.forEach(item => {
+                //if (item.val().blockerid == data.uid || item.val().blockedid == data.uid) {
 
-                if (item.val().blockerid == data.uid || item.val().blockedid == data.uid) {
+                if (item.val().blockerid === data.uid) {
 
                     arr.push({ ...item.val(), key: item.key })
                 }
@@ -32,6 +33,15 @@ const Blockedusers = () => {
 
     }, [])
 
+    const handleUnblock = (item) => {
+
+        if (data.uid == item.blockerid) {
+
+            remove(ref(db, 'blocks/' + item.key))
+
+        }
+
+    }
 
     return (
         <div className='w-full h-100 mt-13'>
@@ -46,7 +56,7 @@ const Blockedusers = () => {
                     {
                         blockuser.map(item => (
 
-                            <GroupItem src={data.uid == item.blockerid ? item.blockedprofileimage : item.blockerprofilrimage} groupName={data.uid == item.blockerid ? item.blockedname : item.blockername} groupText="Today, 8:56pm" button="Unblock" />
+                            <GroupItem onClickAdd={() => handleUnblock(item)} src={data.uid == item.blockerid ? item.blockedprofileimage : item.blockerprofilrimage} groupName={data.uid == item.blockerid ? item.blockedname : item.blockername} groupText="Today, 8:56pm" button="Unblock" className="bg-heading!" />
 
                         ))
                     }
